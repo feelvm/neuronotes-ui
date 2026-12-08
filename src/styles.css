@@ -1,0 +1,164 @@
+@import './themes.css';
+
+:root {
+  --nn-font: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --nn-mono: ui-monospace, 'Cascadia Code', Consolas, monospace;
+  --nn-radius: 8px;
+  --nn-panel-radius: 10px;
+  --nn-control-height: 36px;
+  --nn-gap: 8px;
+  --nn-shadow: 0 8px 24px rgb(0 0 0 / 25%);
+  --nn-toast-layer: 10010;
+}
+
+.nn-scope {
+  color-scheme: var(--nn-color-scheme);
+  color: var(--nn-text);
+  background: var(--nn-bg);
+  font-family: var(--nn-font);
+  line-height: 1.5;
+}
+
+:where(.nn-button, .nn-input, .nn-interactive, .nn-check, .nn-range):focus-visible {
+  outline: 2px solid var(--nn-focus);
+  outline-offset: 2px;
+}
+
+.nn-button {
+  --nn-button-height: var(--nn-control-height);
+  min-block-size: var(--nn-button-height);
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--nn-gap);
+  padding: 5px 12px;
+  border: 1px solid var(--nn-border);
+  border-radius: var(--nn-radius);
+  background: var(--nn-inset);
+  color: var(--nn-text);
+  font: 600 0.875rem/1.3 var(--nn-font);
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+.nn-button[data-size='sm'] {
+  --nn-button-height: 28px;
+  padding-inline: 8px;
+}
+.nn-button[data-size='lg'] {
+  --nn-button-height: 44px;
+  padding-inline: 16px;
+}
+.nn-button[data-icon] {
+  flex: none;
+  inline-size: var(--nn-button-height);
+  padding-inline: 0;
+}
+.nn-button[data-variant='primary'] {
+  border-color: transparent;
+  background: var(--nn-primary);
+  color: var(--nn-on-primary);
+}
+.nn-button[data-variant='ghost'] {
+  background: transparent;
+  border-color: transparent;
+}
+.nn-button[data-variant='danger'] {
+  color: var(--nn-danger);
+}
+.nn-button:not(:disabled):hover {
+  background: color-mix(in srgb, var(--nn-text) 9%, var(--nn-inset));
+  border-color: var(--nn-border);
+}
+.nn-button[data-variant='primary']:not(:disabled):hover {
+  border-color: transparent;
+  background: var(--nn-primary-hover);
+  color: var(--nn-on-primary-hover);
+}
+.nn-button[aria-pressed='true']:not(:disabled) {
+  border-color: var(--nn-accent);
+  background: color-mix(in srgb, var(--nn-accent) 15%, var(--nn-surface));
+  color: var(--nn-text);
+}
+.nn-button:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+
+.nn-input {
+  box-sizing: border-box;
+  display: block;
+  inline-size: 100%;
+  min-inline-size: 0;
+  min-block-size: var(--nn-control-height);
+  padding: 7px 10px;
+  border: 1px solid var(--nn-border);
+  border-radius: var(--nn-radius);
+  background: var(--nn-inset);
+  color: var(--nn-text);
+  color-scheme: var(--nn-color-scheme);
+  font: 0.875rem/1.4 var(--nn-font);
+}
+.nn-input::placeholder {
+  color: var(--nn-muted);
+}
+.nn-input[aria-invalid='true'] {
+  border-color: var(--nn-danger);
+}
+.nn-input:disabled {
+  opacity: 0.6;
+}
+textarea.nn-input {
+  resize: vertical;
+}
+.nn-check,
+.nn-range {
+  accent-color: var(--nn-focus);
+}
+.nn-check {
+  inline-size: 1rem;
+  block-size: 1rem;
+  margin: 0;
+  flex: none;
+}
+.nn-choice-label {
+  display: flex;
+  align-items: baseline;
+  gap: var(--nn-gap);
+  color: var(--nn-text);
+  font: 0.875rem/1.4 var(--nn-font);
+}
+.nn-choice-label .nn-check {
+  align-self: flex-start;
+  margin-block-start: 2px;
+}
+.nn-choice-label small {
+  display: block;
+  color: var(--nn-muted);
+  margin-block-start: 2px;
+}
+.nn-tone {
+  --nn-tone: var(--nn-muted);
+}
+.nn-tone[data-tone='accent'] {
+  --nn-tone: var(--nn-accent-text);
+}
+.nn-tone[data-tone='success'] {
+  --nn-tone: var(--nn-success);
+}
+.nn-tone[data-tone='warning'] {
+  --nn-tone: var(--nn-warning);
+}
+.nn-tone[data-tone='danger'] {
+  --nn-tone: var(--nn-danger);
+}
+
+@media (pointer: coarse) {
+  .nn-button[data-icon] {
+    --nn-button-height: 40px;
+  }
+  .nn-input {
+    font-size: 1rem;
+  }
+}
